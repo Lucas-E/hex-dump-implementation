@@ -13,6 +13,12 @@ int main(int argc, char *argv[])
     /* Obtém o ponteiro para o fluxo de leitura (stdin ou arquivo aberto em modo binário). */
     FILE *arq = get_file(argc, argv);
 
+    /* Condição necessária para executar o hexdump. O arquivo deve ter sido lido seja do stdin ou como parametro. */
+    if(!arq){
+        printf("Erro ao recuperar entrada");
+        return -1;
+    }
+
     /* Executa a leitura e exibição do conteúdo do arquivo em formato hexadecimal e ASCII. */
     hex_dumper(arq);
 
