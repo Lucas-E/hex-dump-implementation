@@ -1,20 +1,22 @@
-#include <stdio.h>                   /* Funções de entrada/saída: printf, fopen, fclose, FILE */
-#include <string.h>                  /* Função strlen para validar o comprimento do caminho */
+#include <stdio.h>                   /* Tipos e funções de entrada/saída: FILE, stdin, fclose */
 #include "./hex-dumper/hex-dumper.h" /* Declaração da função hex_dumper */
-#include "./get-file/get-file.h"
+#include "./get-file/get-file.h"     /* Declaração da função get_file */
 
 /*
  * Ponto de entrada da aplicação.
- * Recebe o caminho de um arquivo via linha de comando, valida os argumentos,
- * abre o arquivo em modo binário e delega a impressão do hexdump para hex_dumper().
+ * Obtém o fluxo de entrada (via pipe/redirecionamento em stdin ou arquivo informado
+ * na linha de comando), delega a impressão do hexdump para hex_dumper() e libera
+ * o recurso de arquivo ao final da execução.
  */
 int main(int argc, char *argv[])
 {
+    /* Obtém o ponteiro para o fluxo de leitura (stdin ou arquivo aberto em modo binário). */
     FILE *arq = get_file(argc, argv);
 
     /* Executa a leitura e exibição do conteúdo do arquivo em formato hexadecimal e ASCII. */
     hex_dumper(arq);
 
+    /* Fecha apenas se for um arquivo aberto por fopen, evitando fechar o fluxo padrão stdin. */
     if (arq != stdin)
     {
         /* Fecha o descritor de arquivo para liberar os recursos do sistema operacional. */
